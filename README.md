@@ -1,6 +1,6 @@
 # 七零喵 x 星海 聚合音源 · 整合版
 
-[![版本](https://img.shields.io/badge/version-v2.5.0-blue.svg)](./netease-official-source.js)
+[![版本](https://img.shields.io/badge/version-v2.6.0-blue.svg)](./netease-official-source.js)
 [![Release](https://img.shields.io/github/v/release/xcqm12/qlm-music.svg)](https://github.com/xcqm12/qlm-music/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-green.svg)](LICENSE)
 
@@ -10,8 +10,8 @@
 
 本项目是**结合星海的聚合音源整合版**。发行文件以网易云官方接口（api.qlm.org.cn）为第一优先，官方链路未命中时自动切换星海渠道（星海后端聚合 / GD音乐台），一个脚本覆盖 `wy / tx / kw / kg / mg / qs` 六个平台，开箱即用，**已做 ES5 语法降级与旧引擎兼容层**。两份发行文件二选一导入：
 
-- `netease-official-source.js` — **超强混淆**（控制流平坦化 + 自保护），桌面 / 手机用，体积大、逆向成本高
-- `netease-official-source-car-v2.5.0.js` — **车机兼容档**（同一份 v2.5.0 源码，关闭控制流平坦化与自保护），弱 CPU 车机 / 旧版 WebView 加载更快更稳，推荐车机用户使用；旧版 `netease-official-source-car.js` 为 v2.4.0 存档
+- `netease-official-source.js` — **超强混淆**（控制流平坦化 + 自保护 + 字符串调用变换 + RC4/Base64 随机密钥混合编码 + 全局名改写），桌面 / 手机（Android 10+）用，体积大、逆向成本高
+- `netease-official-source-car-v2.6.0.js` — **车机兼容档**（同一份 v2.6.0 源码，关闭控制流平坦化与自保护），弱 CPU 车机 / 旧版 WebView 加载更快更稳，推荐车机用户使用；旧版 `netease-official-source-car-v2.5.0.js`（v2.5.0）与 `netease-official-source-car.js`（v2.4.0）为存档
 
 另保留全聚合降级链版 `qlm-v1.1.0-integrated.js`（七零喵全系音源 + 星海，18+1 处理器），供需要多后端聚合的用户选用。
 
@@ -21,7 +21,7 @@
 - **星海全平台兜底** - 官方链路失败后自动切换星海渠道，后端主备域名自动切换
 - **酷我后端直取** - 音质兜底、短链签名、加密解密全部在星海服务端完成（v3.2.18 起不再本地直连）
 - **旧引擎兼容** - ES5 语法降级 + 内建兼容层（不改写全局对象），旧版 WebView 可正常解析
-- **星海主备域名** - 主域 `yy1.zddyr.top` 网络失败或 5xx 时自动切备用 `yy.zddyr.top` 重试
+- **星海三级域名回退** - 主域 `yy1.zddyr.top` → 中间层 `zrcdy.dpdns.org` → 备用 `yy.zddyr.top`，网络失败或 5xx 时逐级换域名重试
 - **新版 LX 兼容** - 兼容 `lx.currentScriptInfo` 与对象形态的 `lx.env`，UA 不再拼出 [object Object]
 - **星海后端聚合** - 支持网易/QQ/酷我/酷狗/咪咕/**汽水音乐**
 - **X-Token/X-Client 认证** - 支持星海签名认证机制
@@ -47,7 +47,7 @@
 
 ## 降级链
 
-### 独立整合版 `netease-official-source.js`（v2.5.0）
+### 独立整合版 `netease-official-source.js`（v2.6.0）
 
 ```
 网易云 (wy):
@@ -84,10 +84,10 @@ QQ (tx):    CHKSZ(可选) → 星海后端聚合
 
 ### 安装
 
-1. 下载 `netease-official-source.js`（桌面 / 手机推荐）或 `netease-official-source-car-v2.5.0.js`（**车机 / 旧版 WebView 推荐**），
+1. 下载 `netease-official-source.js`（桌面 / 手机推荐）或 `netease-official-source-car-v2.6.0.js`（**车机 / 旧版 WebView 推荐**），
    或 `qlm-v1.1.0-integrated.js`，或从
    [Releases](https://github.com/xcqm12/qlm-music/releases) 下载整包
-   `qlm-music-all-v1.1.0.zip`（全部音源文件）
+   `qlm-music-all-v2.6.0.zip`（全部音源文件）
 2. 打开 LX Music 应用
 3. 进入设置 -> 音源设置 -> 自定义源
 4. 导入下载的 JS 文件并启用
@@ -127,8 +127,9 @@ TIMEOUT: 15000,  // 请求超时时间 (15秒)
 
 ```
 .
-├── netease-official-source.js             # 聚合整合版主文件（v2.5.0，超强混淆，桌面/手机）
-├── netease-official-source-car-v2.5.0.js  # 车机兼容版（v2.5.0，兼容档混淆，旧 WebView 推荐）
+├── netease-official-source.js             # 聚合整合版主文件（v2.6.0，超强混淆，桌面/手机 Android 10+）
+├── netease-official-source-car-v2.6.0.js  # 车机兼容版（v2.6.0，兼容档混淆，旧 WebView 推荐）
+├── netease-official-source-car-v2.5.0.js  # 车机兼容版 v2.5.0（历史存档）
 ├── netease-official-source-car.js         # 车机兼容版 v2.4.0（历史存档）
 ├── build-es5.js                     # ES5 兼容构建脚本（改明文源后重新生成车机版）
 ├── qlm-v1.1.0-integrated.js         # 全聚合降级链版（七零喵全系 + 星海）
@@ -141,6 +142,17 @@ TIMEOUT: 15000,  // 请求超时时间 (15秒)
 ```
 
 ## 更新日志
+
+### netease-official-source.js v2.6.0（2026-11-28）
+
+- **同步星海 v3.2.22**：星海自有域名升级为**主/中/备三级回退**（`yy1.zddyr.top` → 中间层 `zrcdy.dpdns.org` → `yy.zddyr.top`），网络错误 / 无响应 / 5xx 时逐级换域名重试；服务器令牌获取同样走三级链路
+- **QQ 音乐降级提示**：QQ 取链失败时明确提示"部分时段不可用（上游接口收紧），会尽量维持；建议优先使用网易云 / 酷狗 / 酷我 / 咪咕"，避免误判脚本失效
+- **启动自检扩至三域名**：连通性自检探测主/中/备自有域名（仍不探第三方接口，不阻塞初始化）
+- **更新内置 Cookie 会话键**：轮换 JSESSIONID-WYYY / WM_NI / WM_NIKE，清理重复 `__csrf`（MUSIC_U 登录态保持 0040C803…）
+- **混淆升级（Android 10+ / 桌面 / 新手机用超强档）**：新增**字符串调用变换**与**全局名改写**，字符串数组升级为 **RC4 + Base64 混合编码**（每条字符串随机选编码，RC4 密钥每次构建随机生成——同一份源码两次构建产物字节完全不同）——控制流平坦化 0.75 + 自保护 + 3 层字符串包装器 + 索引偏移 + 字符串拆分 + 数字表达式化 + 六边形标识符，体积约 464KB
+  > 说明：整包"随机密钥自解密壳"（Base64+eval 装载器）在 lx-music 移动端沙箱不可用（preload 显式禁 eval/Function），故采用上述沙箱安全的混合编码方案
+- **车机兼容版新文件名** [`netease-official-source-car-v2.6.0.js`](./netease-official-source-car-v2.6.0.js)：同源 v2.6.0，兼容档混淆——关闭控制流平坦化与自保护，保留 RC4 字符串加密、死代码注入、字符串拆分、索引偏移、2 层函数包装器与全局名改写，体积约 198KB，弱 CPU 车机与旧版 WebView 加载更快更稳；旧 [`netease-official-source-car-v2.5.0.js`](./netease-official-source-car-v2.5.0.js) 转为存档
+- **发布正式版整包** [Release v2.6.0](https://github.com/xcqm12/qlm-music/releases/tag/v2.6.0)（仓库全量 zip，含全部音源文件）
 
 ### netease-official-source.js v2.5.0（2026-11-17）
 
@@ -206,7 +218,7 @@ TIMEOUT: 15000,  // 请求超时时间 (15秒)
 - GitHub: https://github.com/xcqm12/qlm-music
 - Releases: https://github.com/xcqm12/qlm-music/releases
 - 网易云接口文档: https://api.qlm.org.cn/docs
-- 星海: https://yy1.zddyr.top/ (主) / https://yy.zddyr.top/ (备，自动回退)
+- 星海: https://yy1.zddyr.top/ (主) / https://zrcdy.dpdns.org/ (中) / https://yy.zddyr.top/ (备，逐级自动回退)
 
 ## 免责声明
 
