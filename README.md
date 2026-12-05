@@ -1,6 +1,6 @@
 # 七零喵 x 星海 聚合音源 · 整合版
 
-[![版本](https://img.shields.io/badge/version-v2.6.0-blue.svg)](./netease-official-source.js)
+[![版本](https://img.shields.io/badge/version-v2.7.0-blue.svg)](./netease-official-source.js)
 [![Release](https://img.shields.io/github/v/release/xcqm12/qlm-music.svg)](https://github.com/xcqm12/qlm-music/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-green.svg)](LICENSE)
 
@@ -11,7 +11,7 @@
 本项目是**结合星海的聚合音源整合版**。发行文件以网易云官方接口（api.qlm.org.cn）为第一优先，官方链路未命中时自动切换星海渠道（星海后端聚合 / GD音乐台），一个脚本覆盖 `wy / tx / kw / kg / mg / qs` 六个平台，开箱即用，**已做 ES5 语法降级与旧引擎兼容层**。两份发行文件二选一导入：
 
 - `netease-official-source.js` — **超强混淆**（控制流平坦化 + 自保护 + 字符串调用变换 + RC4/Base64 随机密钥混合编码 + 全局名改写），桌面 / 手机（Android 10+）用，体积大、逆向成本高
-- `netease-official-source-car-v2.6.0.js` — **车机兼容档**（同一份 v2.6.0 源码，关闭控制流平坦化与自保护），弱 CPU 车机 / 旧版 WebView 加载更快更稳，推荐车机用户使用；旧版 `netease-official-source-car-v2.5.0.js`（v2.5.0）与 `netease-official-source-car.js`（v2.4.0）为存档
+- `netease-official-source-car-v2.7.0.js` — **车机兼容档**（同一份 v2.7.0 源码，关闭控制流平坦化与自保护），弱 CPU 车机 / 旧版 WebView 加载更快更稳，推荐车机用户使用；旧版 `netease-official-source-car-v2.6.0.js`（v2.6.0）、`netease-official-source-car-v2.5.0.js`（v2.5.0）与 `netease-official-source-car.js`（v2.4.0）为存档
 
 另保留全聚合降级链版 `qlm-v1.1.0-integrated.js`（七零喵全系音源 + 星海，18+1 处理器），供需要多后端聚合的用户选用。
 
@@ -20,6 +20,7 @@
 - **官方五级降级** - `/song/url/v1` → 服务端解灰 → 客户端下载链路 → 旧版码率接口 → 灰色歌曲解锁，逐级自动切换
 - **星海全平台兜底** - 官方链路失败后自动切换星海渠道，后端主备域名自动切换
 - **酷我后端直取** - 音质兜底、短链签名、加密解密全部在星海服务端完成（v3.2.18 起不再本地直连）
+- **酷我加密无损中继** - 后端返回带 `ekey` 的加密链接时，自动改写为 `https://api.bbsmc.org.cn/?url=…&ekey=…` 流式解密播放；普通未加密链接原样直连，零额外延迟
 - **旧引擎兼容** - ES5 语法降级 + 内建兼容层（不改写全局对象），旧版 WebView 可正常解析
 - **星海三级域名回退** - 主域 `yy1.zddyr.top` → 中间层 `zrcdy.dpdns.org` → 备用 `yy.zddyr.top`，网络失败或 5xx 时逐级换域名重试
 - **新版 LX 兼容** - 兼容 `lx.currentScriptInfo` 与对象形态的 `lx.env`，UA 不再拼出 [object Object]
@@ -38,7 +39,7 @@
 |------|-----------|------|
 | 网易云 (wy) | 128k / 320k / flac / flac24bit | 官方接口优先，星海兜底 |
 | QQ音乐 (tx) | 128k / 192k / 320k / flac / hires / atmos / master | 星海渠道 |
-| 酷我 (kw) | 128k / 320k / flac | 星海后端直取 |
+| 酷我 (kw) | 128k / 320k / flac | 星海后端直取；加密链接经 api.bbsmc.org.cn 中继解密 |
 | 酷狗 (kg) | 128k / 320k / flac / hires / atmos / master | 星海渠道 |
 | 咪咕 (mg) | 128k / 320k / flac | 星海渠道 |
 | 汽水 (qs) | 128k / 320k / flac / spatial / hires | 星海渠道 |
@@ -47,7 +48,7 @@
 
 ## 降级链
 
-### 独立整合版 `netease-official-source.js`（v2.6.0）
+### 独立整合版 `netease-official-source.js`（v2.7.0）
 
 ```
 网易云 (wy):
@@ -84,10 +85,10 @@ QQ (tx):    CHKSZ(可选) → 星海后端聚合
 
 ### 安装
 
-1. 下载 `netease-official-source.js`（桌面 / 手机推荐）或 `netease-official-source-car-v2.6.0.js`（**车机 / 旧版 WebView 推荐**），
+1. 下载 `netease-official-source.js`（桌面 / 手机推荐）或 `netease-official-source-car-v2.7.0.js`（**车机 / 旧版 WebView 推荐**），
    或 `qlm-v1.1.0-integrated.js`，或从
    [Releases](https://github.com/xcqm12/qlm-music/releases) 下载整包
-   `qlm-music-all-v2.6.0.zip`（全部音源文件）
+   `qlm-music-all-v2.7.0.zip`（全部音源文件）
 2. 打开 LX Music 应用
 3. 进入设置 -> 音源设置 -> 自定义源
 4. 导入下载的 JS 文件并启用
@@ -101,8 +102,8 @@ QQ (tx):    CHKSZ(可选) → 星海后端聚合
 // CHKSZ 配置（api.chksz.com 接口需要 apikey，为空时该渠道自动跳过）
 CHKSZ_CONFIG: { apikey: '' },
 
-// 酷我加密链接解密代理（可选；无解密代理时音质封顶 flac）
-KW_DECRYPT_PROXY: { allowEncryptedLossless: false },
+// 酷我加密链接解密中继（默认已启用 api.bbsmc.org.cn；置空则加密链接原样返回，可能无法播放）
+KW_DECRYPT_PROXY: { url: 'https://api.bbsmc.org.cn/', allowEncryptedLossless: true },
 
 // 超时配置
 TIMEOUT: 15000,  // 请求超时时间 (15秒)
@@ -127,8 +128,9 @@ TIMEOUT: 15000,  // 请求超时时间 (15秒)
 
 ```
 .
-├── netease-official-source.js             # 聚合整合版主文件（v2.6.0，超强混淆，桌面/手机 Android 10+）
-├── netease-official-source-car-v2.6.0.js  # 车机兼容版（v2.6.0，兼容档混淆，旧 WebView 推荐）
+├── netease-official-source.js             # 聚合整合版主文件（v2.7.0，超强混淆，桌面/手机 Android 10+）
+├── netease-official-source-car-v2.7.0.js  # 车机兼容版（v2.7.0，兼容档混淆，旧 WebView 推荐）
+├── netease-official-source-car-v2.6.0.js  # 车机兼容版 v2.6.0（历史存档）
 ├── netease-official-source-car-v2.5.0.js  # 车机兼容版 v2.5.0（历史存档）
 ├── netease-official-source-car.js         # 车机兼容版 v2.4.0（历史存档）
 ├── build-es5.js                     # ES5 兼容构建脚本（改明文源后重新生成车机版）
@@ -142,6 +144,13 @@ TIMEOUT: 15000,  // 请求超时时间 (15秒)
 ```
 
 ## 更新日志
+
+### netease-official-source.js v2.7.0（2026-12-05）
+
+- **新增酷我加密无损中继 [`https://api.bbsmc.org.cn/`](https://api.bbsmc.org.cn/)**：星海后端返回带 `ekey` 的加密链接时，自动改写为 `https://api.bbsmc.org.cn/?url=<加密URL>&ekey=<ekey>`，由中继流式解密（首次访问边下边播，解密后缓存 1 小时，支持拖动进度条）；普通未加密链接保持直连，不经过中继、零额外延迟
+- **更新内置 Cookie 会话键**：轮换 JSESSIONID-WYYY / WM_NI / WM_NIKE / __csrf / gdxidpyhxdE 等会话字段（MUSIC_U 登录态不变），实网验证 `/song/url/v1` 正常返回无损且无试听标记
+- **混淆维持超强档 + 每构建随机密钥**：RC4 + Base64 混合编码，同一份源码两次构建产物 SHA256 不同；主文件约 463KB
+- **车机兼容版新文件名** [`netease-official-source-car-v2.7.0.js`](./netease-official-source-car-v2.7.0.js)：同源 v2.7.0，兼容档混淆（关 CFF / 自保护），体积约 203KB，弱 CPU 车机与旧版 WebView 加载更快更稳；旧 [`netease-official-source-car-v2.6.0.js`](./netease-official-source-car-v2.6.0.js) 转为存档
 
 ### netease-official-source.js v2.6.0（2026-11-28）
 
